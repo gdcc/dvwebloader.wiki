@@ -7,6 +7,8 @@ DVWebLoader is a small web application that can be configured with [Dataverse](h
 
 DVWebloader currently works with S3 stores with direct upload enabled and will not work with other types of stores in Dataverse. (S3 with direct upload is the most efficient mechanism for bulk uploads built into Dataverse. Other methods could be supported but would likely reduce upload speed and increase the load on the Dataverse server.)
 
+Also, at present DVWebloader only uses the MD5 algorithm for file fixity (sent as the checksum with uploads) regardless of whether the Dataverse installation has ben configured to use a different algorithm. As of Dataverse ~5.14, which adds an API call for the DVWebloader to determine which algorithm to use, DVWebloader will use the configured algorithm.
+
 ## Administration
 
 For Dataverse v5.12.1 and earlier, DVWebloader can be installed as an external tool. Instructions are currently listed in the repository README file. This method is not ideal for several reasons:
